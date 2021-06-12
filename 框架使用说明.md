@@ -1,0 +1,31 @@
+ZFine框架菜鸟整理如何使用
+## 第一步 建立实体
+路径 ZFine.Domain-----------03 Entity-------------systemManage
+注意 继承于 IEntity 类 接口 ICreationAudited
+
+## 第二步 创建地图 方便加入Dbcontext 
+路径
+Domain---------ZFine.mapping ---------systemManage 注意引用命名空间 自定义目的指定表和主键。
+
+## 第三步 创建接口，指定对表有那些操作
+路径
+Domain-------ZFine.Domain------------04IRepositoty---------------systemmanage
+接口继承于 IRepositoryBase 该接口有对表所有的操作
+
+
+## 第四步 创建表仓库
+路径 ZFine Repository------------systemManage
+实现指定对表有那些操作
+其中增删改查 是依赖继承类RepositoryBase 实现的  
+感觉不好的地方是    dbcontext每次都要new 一下 ， 建议改成 单例模式。
+当然如果只是查的话，可以选择其它的类来继承。
+
+## 第五步 具体操作类 APP
+路径
+03 Domain------------ZFine.Application-------------systemManage 
+个人注意方法引用的实体类要修改名称。
+
+
+## 第六步  控制器和视图，采用 MVC Area 领域处理。
+建议跟我一样的菜鸟看以下的文章
+[http://www.cnblogs.com/jyan/archive/2012/07/25/2607752.html](http://www.cnblogs.com/jyan/archive/2012/07/25/2607752.html)
